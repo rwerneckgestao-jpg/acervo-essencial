@@ -6,11 +6,12 @@ from catalogo import PRODUTOS, CATEGORIAS, PERFIS, OBJETIVOS, PUBLICOS
 from paginas_texto import POLITICA, TERMOS, SOBRE, CREDITOS_FOTOS
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE = "https://rwerneckgestao-jpg.github.io/acervo-essencial/"
+DOMINIO = "acervoessencial.com.br"  # domínio próprio (GitHub Pages); o arquivo CNAME é gerado a partir daqui
+BASE = f"https://{DOMINIO}/"
 VERSAO = "v07"
 WHATS = "5562993375885"
 WHATS_TXT = "(62) 99337-5885"
-EMAIL = "r.werneckgestao@gmail.com"
+from paginas_texto import EMAIL
 FACEBOOK = "https://www.facebook.com/profile.php?id=61595753879995"
 GAL = json.load(open(os.path.join(RAIZ, "_fonte/galerias.json")))
 P = {p["id"]: p for p in PRODUTOS}
@@ -193,7 +194,7 @@ def rodape(scripts=""):
       <div><h4>Institucional</h4><ul><li><a href="sobre.html">Sobre o Acervo Essencial</a></li><li><a href="termos-de-uso.html#licenca">Licença de uso</a></li><li><a href="termos-de-uso.html">Termos e condições</a></li><li><a href="politica-de-privacidade.html">Política de privacidade</a></li><li><a href="creditos.html">Créditos de imagens</a></li></ul></div>
     </div>
     <div class="legal">
-      <span>Acervo Essencial · marca de Ramon Werneck Julio · CPF 097.651.476-19 · Rua MDV 9, Setor Moinho dos Ventos, Goiânia/GO · {EMAIL} · WhatsApp {WHATS_TXT}. Materiais digitais para imprimir e usar; pagamento processado e arquivos entregues pela Eduzz. <a href="termos-de-uso.html#vendedor">Identificação do vendedor</a>.</span>
+      <span>Acervo Essencial · {EMAIL} · WhatsApp {WHATS_TXT}. Materiais digitais para imprimir e usar; pagamento processado e arquivos entregues pela Eduzz. <a href="termos-de-uso.html#vendedor">Identificação do vendedor</a>.</span>
       <span>As imagens de produto mostram páginas reais dos materiais. Fotos e vídeos de pessoas são de banco de imagens (Pexels) e ilustram situações de uso: não são clientes nem profissionais do Acervo Essencial.</span>
       <span>Os materiais são de apoio pedagógico e terapêutico: não fazem diagnóstico e não substituem o acompanhamento profissional. Este site usa o Pixel da Meta (cookies) para medir visitas e anúncios, como explica a política de privacidade.</span>
     </div>
@@ -786,7 +787,8 @@ if __name__ == "__main__":
     feitos.append(grava("politica-de-privacidade.html", pagina_texto("politica-de-privacidade.html", "Política de privacidade", "Como o Acervo Essencial trata dados pessoais, cookies e o Pixel da Meta, conforme a LGPD.", POLITICA)))
     feitos.append(grava("termos-de-uso.html", pagina_texto("termos-de-uso.html", "Termos e condições", "Termos de compra, entrega, licença de uso e garantia dos materiais do Acervo Essencial.", TERMOS)))
     feitos.append(grava("creditos.html", pagina_texto("creditos.html", "Créditos de imagens", "Origem e licença das fotos, vídeos, ilustrações e fontes usadas no site do Acervo Essencial.", CREDITOS_FOTOS)))
-    open(os.path.join(RAIZ, "loja/catalogo.js"), "w").write(catalogo_js())
+    open(os.path.join(RAIZ, "loja/catalogo.js"), "w", encoding="utf-8").write(catalogo_js())
     open(os.path.join(RAIZ, "sitemap.xml"), "w").write(sitemap(feitos))
     open(os.path.join(RAIZ, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
+    open(os.path.join(RAIZ, "CNAME"), "w").write(DOMINIO + "\n")
     print(len(feitos), "páginas geradas")

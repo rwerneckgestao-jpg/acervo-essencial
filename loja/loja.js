@@ -144,13 +144,18 @@
     aplica();
   });
 
-  // Galeria do produto: miniaturas trocam a imagem principal
+  // Galeria do produto: miniaturas trocam a imagem principal (ou pausam a prévia animada)
   $$(".vitrine").forEach(function (v) {
-    var principal = $(".principal img", v), btnPrincipal = $(".principal", v);
+    var principal = $(".principal img", v), btnPrincipal = $(".principal", v), previa = $("[data-previa]", v);
+    if (previa) {
+      previa.addEventListener("touchstart", function () { previa.classList.add("pausada"); }, { passive: true });
+      previa.addEventListener("click", function (e) { if (!e.target.closest("[data-zoom]")) previa.classList.toggle("pausada"); });
+    }
     $$(".miniaturas button", v).forEach(function (b) {
       b.addEventListener("click", function () {
         $$(".miniaturas button", v).forEach(function (x) { x.removeAttribute("aria-current"); });
         b.setAttribute("aria-current", "true");
+        if (previa) { previa.classList.add("pausada"); return; }
         principal.src = b.getAttribute("data-img");
         principal.alt = b.getAttribute("data-legenda");
         btnPrincipal.setAttribute("data-zoom", b.getAttribute("data-img"));

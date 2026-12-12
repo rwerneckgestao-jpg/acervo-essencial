@@ -18,7 +18,12 @@ var CHECKOUT = {
   t06: "https://chk.eduzz.com/E0DKYE2N91",
   t07: "https://chk.eduzz.com/39VK34X7WR",
   t08: "https://chk.eduzz.com/Z0B1YD749A",
-  fono3: "https://chk.eduzz.com/39ZR3K2DWE"
+  fono3: "https://chk.eduzz.com/39ZR3K2DWE",
+  somr: "",
+  tracos: "",
+  numeros: "",
+  historias: "",
+  rimas: ""
 };
 // Nome e preço de cada produto, para os eventos do Pixel e a mensagem do WhatsApp.
 var PRODUTO = {
@@ -39,7 +44,12 @@ var PRODUTO = {
   t06: ["Consultório em Ordem", 19.90],
   t07: ["Palavra Viva", 19.90],
   t08: ["Cartas de Linguagem", 19.90],
-  fono3: ["Combo Fono: Kits 06, 07 e 08", 47]
+  fono3: ["Combo Fono: Kits 06, 07 e 08", 47],
+  somr: ["O Som do R", 19.90],
+  tracos: ["Primeiros Traços e Recortes", 19.90],
+  numeros: ["Números Brincando", 19.90],
+  historias: ["Histórias Sociais do Dia a Dia", 19.90],
+  rimas: ["Memória e Dominó das Rimas", 9.90]
 };
 var WHATSAPP = "5562993375885";
 // Parâmetros de rastreamento: guardados na primeira visita e repassados ao checkout.

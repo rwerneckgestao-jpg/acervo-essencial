@@ -554,3 +554,31 @@ dialog.zoom .z-prox { right: 12px; top: 50%; }
 .rodape a { overflow-wrap: anywhere; }
 .texto-longo { min-width: 0; overflow-wrap: break-word; }
 .video figcaption .desc { font-style: normal; }
+
+/* Lançamentos: faixa de oferta e prévia animada das páginas reais (v08) */
+.faixa-oferta { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+  background: var(--mostarda-claro); border: 1px solid #EBD9AC; border-left: 6px solid var(--mostarda);
+  border-radius: var(--raio); padding: 16px 20px; margin-top: 22px; }
+.faixa-oferta-rotulo { display: block; font: 600 12px/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--coral-escuro); margin-bottom: 4px; }
+.faixa-oferta b { display: block; font-size: 21px; color: var(--tinta); }
+.faixa-oferta span { color: var(--tinta-2); font-size: 15px; }
+.faixa-oferta-acoes { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.faixa-oferta-acoes .btn { min-height: 46px; padding: 11px 20px; }
+.faixa-oferta-acoes span { font-size: 13px; }
+.previa { position: relative; border-radius: 14px; overflow: hidden; background: var(--creme);
+  aspect-ratio: 4 / 5; border: 1px solid var(--linha); box-shadow: var(--sombra); }
+.previa-trilho { display: flex; flex-direction: column; gap: 14px; padding: 14px; animation: previa-rola 46s linear infinite; will-change: transform; }
+.previa:hover .previa-trilho, .previa:focus-within .previa-trilho, .previa.pausada .previa-trilho { animation-play-state: paused; }
+@keyframes previa-rola { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+.previa-trilho button { flex: none; border: 0; padding: 0; background: #fff; border-radius: 8px; overflow: hidden; cursor: zoom-in; box-shadow: var(--sombra); }
+.previa-trilho img { width: 100%; aspect-ratio: 900 / 1273; object-fit: cover; object-position: top; }
+.previa-selo { position: absolute; top: 12px; left: 12px; background: var(--petroleo); color: #fff;
+  font: 600 13px/1 var(--sans); padding: 8px 12px; border-radius: 8px; box-shadow: var(--sombra); }
+.previa-dica { position: absolute; left: 12px; right: 12px; bottom: 12px; background: rgba(255,253,249,.94);
+  color: var(--tinta-2); font-size: 13px; text-align: center; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--linha); }
+@media (prefers-reduced-motion: reduce) {
+  .previa { overflow-y: auto; }
+  .previa-trilho { animation: none; }
+  .previa-dica { position: sticky; }
+}
+@media (max-width: 640px) { .faixa-oferta-acoes { align-items: flex-start; } }

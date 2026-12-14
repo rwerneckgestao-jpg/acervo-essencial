@@ -36,14 +36,15 @@ POLITICA = f'''
 <li>Entregar o que você comprou e dar suporte: execução de contrato (art. 7º, V, da LGPD).</li>
 <li>Guardar registros fiscais e de consumo: cumprimento de obrigação legal (art. 7º, II).</li>
 <li>Enviar novidades e ofertas do Acervo Essencial por e-mail a quem baixou um material gratuito: consentimento (art. 7º, I), dado ao pedir o material. Cada e-mail tem um link para sair da lista.</li>
-<li>Medir visitas e anúncios com o Pixel da Meta: legítimo interesse (art. 7º, IX), com direito de oposição a qualquer momento, como explicado no item 7.</li>
+<li>Medir visitas e anúncios com o Pixel da Meta: consentimento (art. 7º, I), revogável a qualquer momento, como explicado no item 7.</li>
 </ul>
 <p>Não vendemos dados pessoais e não enviamos mensagens de marketing sem a sua autorização.</p>
 <h2>5. Com quem os dados são compartilhados</h2>
 <p>Somente com os serviços necessários para o site e a venda funcionarem: Eduzz (pagamento e entrega), Meta (medição de anúncios), GitHub (hospedagem) e Google (fontes). Alguns desses serviços guardam dados em servidores fora do Brasil, com as garantias previstas no art. 33 da LGPD. Também podemos fornecer dados quando uma lei ou ordem judicial exigir.</p>
 <h2>6. Por quanto tempo guardamos</h2>
 <p>Os dados do pedido ficam guardados pelo prazo exigido pela legislação fiscal e de defesa do consumidor. Os dados do Pixel ficam com a Meta pelos prazos definidos por ela. Quando um dado deixa de ser necessário, ele é excluído ou anonimizado.</p>
-<h2>7. Como recusar os cookies</h2>
+<h2>7. Como escolher sobre cookies</h2>
+<p>O Pixel da Meta só é carregado após o aceite. Para mudar sua escolha, use o botão Preferências de cookies no rodapé.</p>
 <ul>
 <li>Bloqueie cookies de terceiros nas configurações do seu navegador ou use a navegação anônima.</li>
 <li>Na sua conta da Meta, em Central de Contas, abra Suas informações e permissões e depois Atividade fora das tecnologias da Meta, para desconectar e limpar esse histórico.</li>

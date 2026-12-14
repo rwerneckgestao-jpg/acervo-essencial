@@ -18,13 +18,14 @@
 <meta property="og:url" content="https://acervoessencial.com.br/">
 <meta property="og:image" content="https://acervoessencial.com.br/img/loja/og_kit.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script src="pixel.js"></script>
+<link rel="stylesheet" href="loja/recursos.css?20261214">
+<script src="pixel.js?20261214b"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;600;700&display=swap">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Kit Completo: os 4 cadernos","description":"Sons, letras, fala e atenção em 4 cadernos em PDF para imprimir, com guia do adulto e plano de 6 semanas em cada um. 173 páginas, 93 atividades, para crianças de 4 a 7 anos.","image":"https://acervoessencial.com.br/img/loja/og_kit.jpg","brand":{"@type":"Brand","name":"Acervo Essencial"},"offers":{"@type":"Offer","url":"https://acervoessencial.com.br/kit-completo.html","priceCurrency":"BRL","price":"39.90","availability":"https://schema.org/InStock"}}</script>
 <style>
-:root{--tinta:#17323d;--petroleo:#174A5E;--petroleo-escuro:#103747;--terracota:#CF5D37;--terracota-escuro:#b34a29;--creme:#F8F3EA;--dourado:#E9B04B;--cinza:#5b6b72;--linha:#e3d9c6}
+:root{--tinta:#17323d;--petroleo:#174A5E;--petroleo-escuro:#103747;--terracota:#CF5D37;--terracota-escuro:#b34a29;--creme:#F8F3EA;--dourado:#E9B04B;--cinza:#46565e;--linha:#e3d9c6}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;color:var(--tinta);background:#fff;font-size:18px;line-height:1.55}
@@ -46,7 +47,7 @@ header.topo .envoltorio{display:flex;align-items:center;gap:24px;padding-top:14p
 .marca b{display:block;font-size:1.12rem;line-height:1.1}
 .marca small{color:var(--cinza)}
 nav.menu{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-nav.menu a{text-decoration:none;font-weight:600}
+nav.menu a{text-decoration:none;font-weight:600;padding:12px 4px;display:inline-flex;align-items:center;min-height:44px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:700;border-radius:10px;padding:15px 26px;font-size:1.08rem;border:2px solid transparent;text-align:center}
 .btn-acao{background:var(--terracota);color:#fff}
 .btn-acao:hover{background:var(--terracota-escuro)}
@@ -55,7 +56,7 @@ nav.menu a{text-decoration:none;font-weight:600}
 .btn-pequeno{padding:10px 18px;font-size:1rem}
 .hero{background:var(--creme);padding:52px 0 60px}
 .hero .grade{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
-.sobretitulo{text-transform:uppercase;letter-spacing:.09em;font-weight:700;font-size:.86rem;color:var(--terracota);margin-bottom:12px}
+.sobretitulo{text-transform:uppercase;letter-spacing:.08em;font-weight:700;font-size:.95rem;color:var(--terracota);margin-bottom:12px}
 .hero .intro{font-size:1.22rem;color:#33454e}
 .preco-hero{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:22px 0 6px}
 .preco-hero .de{color:var(--cinza);text-decoration:line-through;font-size:1.15rem}
@@ -69,13 +70,19 @@ nav.menu a{text-decoration:none;font-weight:600}
 .fatos b{display:block;font-size:1.3rem;color:var(--petroleo-escuro);font-family:Fraunces,Georgia,serif}
 .hero-foto img.principal{border-radius:14px;border:1px solid var(--linha)}
 .legenda{font-size:.9rem;color:var(--cinza);margin-top:8px;text-align:center}
+.prova{background:var(--petroleo);color:#eaf2f4}
+.prova .fatos{border-top:0;margin:0;padding:26px 0 4px;gap:14px 34px}
+.prova .fatos li{color:#c7d8de}
+.prova .fatos b{color:#fff}
 .garantias{background:var(--petroleo);color:#eaf2f4}
-.garantias ul{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;list-style:none;margin:0;padding:22px 0}
+.garantias ul{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;list-style:none;margin:0;padding:16px 0 26px;border-top:1px solid #2b5568}
 .garantias li{display:flex;gap:12px;align-items:flex-start;font-size:.99rem}
 .garantias b{display:block;color:#fff}
 .garantias svg{flex:0 0 26px;width:26px;height:26px;color:var(--dourado);margin-top:2px}
 section.secao{padding:64px 0}
 section.creme{background:var(--creme)}
+section.destaque{padding:78px 0;background:#fff}
+section.destaque .centro{text-align:left;margin:0 0 30px;max-width:680px}
 .centro{text-align:center;max-width:760px;margin:0 auto 36px}
 .dores{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:900px;margin:0 auto}
 .dor{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:20px 22px;display:flex;gap:13px}
@@ -98,6 +105,15 @@ section.creme{background:var(--creme)}
 .paginas figure{margin:0}
 .paginas img{border:1px solid var(--linha);border-radius:10px;width:100%}
 .paginas figcaption{font-size:.92rem;color:var(--cinza);text-align:center;margin-top:7px}
+.previa{overflow:hidden;border:1px solid var(--linha);border-radius:16px;background:var(--creme);padding:22px 0 8px}
+.previa .trilho{display:flex;gap:18px;width:max-content;animation:rolar 46s linear infinite;padding:0 9px}
+.previa:hover .trilho,.previa.pausada .trilho{animation-play-state:paused}
+.previa figure{margin:0;width:min(430px,78vw);flex:0 0 auto}
+.previa img{border:1px solid var(--linha);border-radius:10px;width:100%}
+.previa figcaption{font-size:.95rem;color:var(--cinza);text-align:center;margin-top:8px;font-weight:600}
+.previa .dica{text-align:center;font-size:.92rem;color:var(--cinza);margin:14px 16px 10px}
+@keyframes rolar{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.previa{overflow-x:auto}.previa .trilho{animation:none}}
 .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .passo{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:26px}
 .passo .num{font-family:Fraunces,Georgia,serif;font-size:2rem;color:var(--dourado);font-weight:600;line-height:1}
@@ -178,22 +194,23 @@ footer .legal{border-top:1px solid #2b5568;margin-top:34px;padding-top:22px;disp
         <a class="btn btn-acao" href="#" data-checkout="kit">Comprar agora · R$ 39,90</a>
         <a class="btn btn-linha" href="#amostra">Baixar amostra grátis</a>
       </div>
-      <p class="micro">Pagamento processado pela Eduzz. O PDF chega no seu e-mail logo após a confirmação. 7 dias de garantia: não gostou, pede o dinheiro de volta.</p>
-      <ul class="fatos">
-        <li><b>173</b>páginas em PDF A4</li>
-        <li><b>93</b>atividades</li>
-        <li><b>4 a 7 anos</b>idade indicada</li>
-        <li><b>10 a 15 min</b>por dia, com o adulto</li>
-      </ul>
+      <p class="micro">Pagamento processado pela Eduzz, com o PDF no seu e-mail logo após a confirmação.</p>
     </div>
     <div class="hero-foto">
-      <img class="principal" src="img/hero_paginas.jpg" alt="Páginas reais dos cadernos do Kit Completo abertas sobre a mesa" fetchpriority="high">
+      <img class="principal" src="img/hero_paginas.jpg" srcset="img/hero_paginas-800.webp 800w, img/hero_paginas.jpg 1500w" sizes="(max-width: 760px) calc(100vw - 32px), 760px" alt="Páginas reais dos cadernos do Kit Completo abertas sobre a mesa" width="1500" height="1150" fetchpriority="high" decoding="async">
       <p class="legenda">Páginas reais dos cadernos, do jeito que saem na impressora.</p>
     </div>
   </div>
 </section>
-<div class="garantias" aria-label="Como funciona a compra">
-  <div class="envoltorio"><ul>
+<div class="prova garantias" aria-label="O kit em números e como funciona a compra">
+  <div class="envoltorio">
+  <ul class="fatos">
+    <li><b>173</b>páginas em PDF A4</li>
+    <li><b>93</b>atividades</li>
+    <li><b>4 a 7 anos</b>idade indicada</li>
+    <li><b>10 a 15 min</b>por dia, com o adulto</li>
+  </ul>
+  <ul>
     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h4"/></svg><div><b>Material digital</b>PDF enviado por e-mail pela Eduzz</div></li>
     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg><div><b>Imprima à vontade</b>quantas vezes precisar, em A4 comum</div></li>
     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><div><b>Pagamento seguro</b>processado pela Eduzz</div></li>
@@ -220,13 +237,13 @@ footer .legal{border-top:1px solid #2b5568;margin-top:34px;padding-top:22px;disp
     <div class="centro">
       <p class="sobretitulo">O que você recebe</p>
       <h2>Os 4 cadernos inteiros, somando 173 páginas</h2>
-      <p>Comprados separados, custam R$ 19,90 cada. No Kit Completo, os quatro saem por R$ 39,90.</p>
+      <p>Os quatro inteiros, na ordem de uso, com guia do adulto em cada um.</p>
     </div>
     <div class="cadernos">
-      <article class="caderno"><img src="img/loja/card_p01.jpg" alt="Capa do caderno Brincando com os Sons" loading="lazy" width="800" height="1000"><div class="corpo"><span class="meta">4 a 6 anos · 40 páginas</span><h3>Brincando com os Sons</h3><p>Rimas, palmas nas sílabas, primeiro som e primeiras letras: a base para aprender a ler.</p><span class="valor">Separado: R$ 19,90</span><a href="brincando-com-os-sons.html">Ver por dentro</a></div></article>
-      <article class="caderno"><img src="img/loja/card_p02.jpg" alt="Capa do caderno Letras que Viram Palavras" loading="lazy" width="800" height="1000"><div class="corpo"><span class="meta">5 a 7 anos · 48 páginas</span><h3>Letras que Viram Palavras</h3><p>Das vogais às famílias de sílabas, das palavras aos primeiros textos, um degrau de cada vez.</p><span class="valor">Separado: R$ 19,90</span><a href="letras-que-viram-palavras.html">Ver por dentro</a></div></article>
-      <article class="caderno"><img src="img/loja/card_p03.jpg" alt="Capa do caderno Cobra e Abelha" loading="lazy" width="800" height="1000"><div class="corpo"><span class="meta">4 a 7 anos · 42 páginas</span><h3>Cobra e Abelha</h3><p>Ouvir e falar o som do S e o som do Z, do som sozinho até frases e histórias.</p><span class="valor">Separado: R$ 19,90</span><a href="cobra-e-abelha.html">Ver por dentro</a></div></article>
-      <article class="caderno"><img src="img/loja/card_p04.jpg" alt="Capa do caderno Olhos Atentos" loading="lazy" width="800" height="1000"><div class="corpo"><span class="meta">4 a 7 anos · 43 páginas</span><h3>Olhos Atentos</h3><p>Olhar, procurar, lembrar e copiar, com labirintos, caça-figuras, jogo do lince e jogo das diferenças.</p><span class="valor">Separado: R$ 19,90</span><a href="olhos-atentos.html">Ver por dentro</a></div></article>
+      <article class="caderno"><img src="img/loja/card_p01.jpg" alt="Capa do caderno Brincando com os Sons" loading="lazy" decoding="async" width="800" height="1000"><div class="corpo"><span class="meta">4 a 6 anos · 40 páginas</span><h3>Brincando com os Sons</h3><p>Rimas, palmas nas sílabas, primeiro som e primeiras letras: a base para aprender a ler.</p><span class="valor">Separado: R$ 19,90</span><a href="brincando-com-os-sons.html">Ver por dentro</a></div></article>
+      <article class="caderno"><img src="img/loja/card_p02.jpg" alt="Capa do caderno Letras que Viram Palavras" loading="lazy" decoding="async" width="800" height="1000"><div class="corpo"><span class="meta">5 a 7 anos · 48 páginas</span><h3>Letras que Viram Palavras</h3><p>Das vogais às famílias de sílabas, das palavras aos primeiros textos, um degrau de cada vez.</p><span class="valor">Separado: R$ 19,90</span><a href="letras-que-viram-palavras.html">Ver por dentro</a></div></article>
+      <article class="caderno"><img src="img/loja/card_p03.jpg" alt="Capa do caderno Cobra e Abelha" loading="lazy" decoding="async" width="800" height="1000"><div class="corpo"><span class="meta">4 a 7 anos · 42 páginas</span><h3>Cobra e Abelha</h3><p>Ouvir e falar o som do S e o som do Z, do som sozinho até frases e histórias.</p><span class="valor">Separado: R$ 19,90</span><a href="cobra-e-abelha.html">Ver por dentro</a></div></article>
+      <article class="caderno"><img src="img/loja/card_p04.jpg" alt="Capa do caderno Olhos Atentos" loading="lazy" decoding="async" width="800" height="1000"><div class="corpo"><span class="meta">4 a 7 anos · 43 páginas</span><h3>Olhos Atentos</h3><p>Olhar, procurar, lembrar e copiar, com labirintos, caça-figuras, jogo do lince e jogo das diferenças.</p><span class="valor">Separado: R$ 19,90</span><a href="olhos-atentos.html">Ver por dentro</a></div></article>
     </div>
     <div class="incluido">
       <h3>Em cada um dos 4 cadernos também vem:</h3>
@@ -239,18 +256,16 @@ footer .legal{border-top:1px solid #2b5568;margin-top:34px;padding-top:22px;disp
     </div>
   </div>
 </section>
-<section class="secao">
+<section class="secao destaque">
   <div class="envoltorio">
     <div class="centro">
       <p class="sobretitulo">Veja por dentro</p>
       <h2>Páginas reais, sem maquiagem</h2>
       <p>É assim que o material chega para você imprimir. Quer ver mais antes de decidir? Baixe a <a href="#amostra">amostra grátis de 16 páginas</a> ou abra a <a href="kit-completo.html">página completa do kit</a>.</p>
     </div>
-    <div class="paginas">
-      <figure><img src="paginas_P01.png" alt="Páginas reais do caderno Brincando com os Sons" loading="lazy"><figcaption>Brincando com os Sons</figcaption></figure>
-      <figure><img src="paginas_P02_v02.png" alt="Páginas reais do caderno Letras que Viram Palavras" loading="lazy"><figcaption>Letras que Viram Palavras</figcaption></figure>
-      <figure><img src="paginas_P03.png" alt="Páginas reais do caderno Cobra e Abelha" loading="lazy"><figcaption>Cobra e Abelha</figcaption></figure>
-      <figure><img src="paginas_P04.png" alt="Páginas reais do caderno Olhos Atentos" loading="lazy"><figcaption>Olhos Atentos</figcaption></figure>
+    <div class="previa" id="previa-paginas" aria-label="Prévia das páginas reais dos quatro cadernos">
+      <div class="trilho"><figure><img src="paginas_P01.png" alt="Páginas reais do caderno Brincando com os Sons" loading="lazy" decoding="async" width="1080" height="880"><figcaption>Brincando com os Sons</figcaption></figure><figure><img src="paginas_P02_v02.png" alt="Páginas reais do caderno Letras que Viram Palavras" loading="lazy" decoding="async" width="1080" height="880"><figcaption>Letras que Viram Palavras</figcaption></figure><figure><img src="paginas_P03.png" alt="Páginas reais do caderno Cobra e Abelha" loading="lazy" decoding="async" width="1080" height="880"><figcaption>Cobra e Abelha</figcaption></figure><figure><img src="paginas_P04.png" alt="Páginas reais do caderno Olhos Atentos" loading="lazy" decoding="async" width="1080" height="880"><figcaption>Olhos Atentos</figcaption></figure><figure aria-hidden="true"><img src="paginas_P01.png" alt="" loading="lazy" decoding="async" width="1080" height="880"><figcaption>Brincando com os Sons</figcaption></figure><figure aria-hidden="true"><img src="paginas_P02_v02.png" alt="" loading="lazy" decoding="async" width="1080" height="880"><figcaption>Letras que Viram Palavras</figcaption></figure><figure aria-hidden="true"><img src="paginas_P03.png" alt="" loading="lazy" decoding="async" width="1080" height="880"><figcaption>Cobra e Abelha</figcaption></figure><figure aria-hidden="true"><img src="paginas_P04.png" alt="" loading="lazy" decoding="async" width="1080" height="880"><figcaption>Olhos Atentos</figcaption></figure></div>
+      <p class="dica">Páginas reais dos quatro cadernos. Toque ou passe o mouse para pausar.</p>
     </div>
   </div>
 </section>
@@ -295,13 +310,13 @@ footer .legal{border-top:1px solid #2b5568;margin-top:34px;padding-top:22px;disp
         </div>
         <p class="micro" style="color:#b9cdd3">Pode imprimir e compartilhar a amostra, sem alterações.</p>
       </div>
-      <img src="amostra_capa_v03.png" alt="Capa da amostra grátis do Brincando com os Sons" loading="lazy">
+      <img src="amostra_capa_v03.png" alt="Capa da amostra grátis do Brincando com os Sons" loading="lazy" decoding="async" width="662" height="936">
     </div>
   </div>
 </section>
 <section class="secao" id="comprar">
   <div class="envoltorio">
-    <div class="oferta">
+    <div class="oferta" id="kit">
       <p class="sobretitulo">Kit Completo: os 4 cadernos</p>
       <p class="de">Comprando separados: R$ 79,60</p>
       <p class="por">R$ 39,90</p>
@@ -386,6 +401,12 @@ footer .legal{border-top:1px solid #2b5568;margin-top:34px;padding-top:22px;disp
   <div class="info"><b>Kit Completo · R$ 39,90</b><span>4 cadernos · 7 dias de garantia</span></div>
   <a class="btn btn-acao" href="#" data-checkout="kit">Comprar agora</a>
 </div>
-<script src="checkout.js?v07"></script>
+<script>
+(function(){var p=document.getElementById('previa-paginas');if(!p)return;
+function alterna(){p.classList.toggle('pausada');}
+p.addEventListener('click',alterna);
+p.addEventListener('touchstart',function(){p.classList.add('pausada');},{passive:true});})();
+</script>
+<script src="checkout.js?20261214b"></script>
 </body>
 </html>

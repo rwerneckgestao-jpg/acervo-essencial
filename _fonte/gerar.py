@@ -13,7 +13,7 @@ WHATS = "5562993375885"
 WHATS_TXT = "(62) 99337-5885"
 from paginas_texto import EMAIL
 FACEBOOK = "https://www.facebook.com/profile.php?id=61595753879995"
-GAL = json.load(open(os.path.join(RAIZ, "_fonte/galerias.json")))
+GAL = json.load(open(os.path.join(RAIZ, "_fonte/galerias.json"), encoding="utf-8"))
 P = {p["id"]: p for p in PRODUTOS}
 C = {c["slug"]: c for c in CATEGORIAS}
 e = html.escape
@@ -120,11 +120,12 @@ def cabeca(titulo, descricao, caminho, imagem, extra_head="", tipo="website"):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{BASE}{imagem}">
 <meta name="twitter:card" content="summary_large_image">
-<script src="pixel.js"></script>
+<link rel="stylesheet" href="loja/recursos.css?20261214">
+<script src="pixel.js?20261214b"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;600&family=Fredoka:wght@600&display=swap">
-<link rel="stylesheet" href="loja/estilo.css?{VERSAO}">
+<link rel="stylesheet" href="loja/estilo.css?20261214">
 {extra_head}</head>
 '''
 
@@ -201,7 +202,7 @@ def rodape(scripts=""):
   </div>
 </footer>
 <script src="loja/catalogo.js?{VERSAO}"></script>
-<script src="checkout.js?{VERSAO}"></script>
+<script src="checkout.js?20261214b"></script>
 <script src="loja/loja.js?{VERSAO}"></script>
 {scripts}</body>
 </html>
@@ -375,7 +376,7 @@ def pagina_inicial():
   <div class="envoltorio">
     <div class="cabeca-secao surge"><div><p class="sobretitulo">Destaques e ofertas</p><h2>Coleções, kits e materiais avulsos</h2><p class="intro">Os combos saem mais em conta do que os materiais comprados separados. Os valores abaixo são os preços reais de cada item.</p></div></div>
     <div class="ofertas">
-      <article class="oferta grande surge">
+      <article class="oferta grande surge" id="kit">
         <div class="img"><img src="{kit['mesa']}" alt="As páginas dos 4 cadernos do Kit Completo sobre a mesa" loading="lazy"></div>
         <div class="txt">
           <span class="etq combo">Kit de cadernos · 4 em 1</span>
@@ -458,7 +459,7 @@ def pagina_loja():
     </aside>'''
     corpo = f'''
 <section class="capa-pagina">
-  <img src="{foto('hero_c')}" alt="" >
+  <img src="{foto('hero_c')}" srcset="img/fotos/hero_c-800.webp 800w, {foto('hero_c')} 1600w" sizes="(max-width: 760px) calc(100vw - 32px), 760px" alt="" >
   <div class="envoltorio">
     <div class="trilha"><a href="index.html">Início</a> / Loja</div>
     <h1>Todos os materiais</h1>
@@ -578,7 +579,11 @@ def pagina_produto(p):
     if p.get("capas"):
         imgs = [(f"img/loja/card_{p['id']}.jpg", f"{nome}: capas")] + imgs[1:]
     principal = imgs[0]
-    minis = "".join(f'<button type="button" data-img="{a}" data-legenda="{e(b)}"{" aria-current=\"true\"" if n == 0 else ""} aria-label="Ver {e(b)}"><img src="{a}" alt="" loading="lazy"></button>' for n, (a, b) in enumerate(imgs[:9]))
+    miniaturas_webp = {
+        "img/pg/p1-15.jpg": ' srcset="img/pg/p1-15-200.webp 2x"',
+        "img/pg/p1-18.jpg": ' srcset="img/pg/p1-18-200.webp 2x"',
+    }
+    minis = "".join(f'<button type="button" data-img="{a}" data-legenda="{e(b)}"{" aria-current=\"true\"" if n == 0 else ""} aria-label="Ver {e(b)}"><img src="{a}"{miniaturas_webp.get(a, "")} alt="" loading="lazy"></button>' for n, (a, b) in enumerate(imgs[:9]))
     fr = []
     fr.append(("Idade", idade_txt(p) or ("Adultos" if p["tipo"] == "app" else "Conforme avaliação")))
     fr.append(("Páginas", str(p["paginas"]) if p["tipo"] != "app" else "92 datas"))
@@ -728,6 +733,8 @@ def pagina_produto(p):
 <div class="barra-compra"><div><b>{e(p['curto'])}</b><span class="preco">{reais(p['preco'])}</span></div><a class="btn btn-acao" href="#" data-checkout="{chave}">Comprar</a></div>
 '''
     titulo = f"{nome} · {p['linha'].lower()} | Acervo Essencial"
+    if p['id'] == 'kit':
+        titulo = "Kit Completo: conteúdo dos 4 cadernos de atividades | Acervo Essencial"
     return cabeca(titulo, p["resumo"], p["slug"] + ".html", f"img/loja/og_{chave}.jpg", extra, "product") + topo() + corpo + rodape()
 
 # ---------- páginas de texto ----------

@@ -374,7 +374,7 @@ def pagina_inicial():
   <div class="envoltorio">
     <div class="cabeca-secao surge"><div><p class="sobretitulo">Destaques e ofertas</p><h2>Coleções, kits e materiais avulsos</h2><p class="intro">Os combos saem mais em conta do que os materiais comprados separados. Os valores abaixo são os preços reais de cada item.</p></div></div>
     <div class="ofertas">
-      <article class="oferta grande surge">
+      <article class="oferta grande surge" id="kit">
         <div class="img"><img src="{kit['mesa']}" alt="As páginas dos 4 cadernos do Kit Completo sobre a mesa" loading="lazy"></div>
         <div class="txt">
           <span class="etq combo">Kit de cadernos · 4 em 1</span>

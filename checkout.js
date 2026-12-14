@@ -104,6 +104,8 @@ contatoMovel.rel = "noopener";
 contatoMovel.textContent = "WhatsApp";
 document.body.appendChild(contatoMovel);
 var barraCompra = document.querySelector(".barra-compra, .barra-fixa");
+// Posição inicial já no carregamento; o observador acompanha as mudanças de altura depois.
+if (barraCompra) contatoMovel.style.setProperty("--altura-compra", barraCompra.offsetHeight + "px");
 if (barraCompra && window.ResizeObserver) {
   new ResizeObserver(function () {
     contatoMovel.style.setProperty("--altura-compra", barraCompra.offsetHeight + "px");

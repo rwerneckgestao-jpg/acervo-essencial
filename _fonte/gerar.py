@@ -120,7 +120,7 @@ def cabeca(titulo, descricao, caminho, imagem, extra_head="", tipo="website"):
 <meta property="og:image" content="{BASE}{imagem}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="loja/recursos.css?20261214">
-<script src="pixel.js?20261214"></script>
+<script src="pixel.js?20261214b"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;600&family=Fredoka:wght@600&display=swap">
@@ -201,7 +201,7 @@ def rodape(scripts=""):
   </div>
 </footer>
 <script src="loja/catalogo.js?{VERSAO}"></script>
-<script src="checkout.js?20261214"></script>
+<script src="checkout.js?20261214b"></script>
 <script src="loja/loja.js?{VERSAO}"></script>
 {scripts}</body>
 </html>

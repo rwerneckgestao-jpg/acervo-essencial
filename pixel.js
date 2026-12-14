@@ -61,6 +61,9 @@
             window.fbq("consent", "revoke");
             document.cookie = "_fbp=; Max-Age=0; path=/";
             document.cookie = "_fbc=; Max-Age=0; path=/";
+            // Recarrega para descartar o Pixel já carregado: com a recusa salva, ele não volta a carregar
+            // e a fila de eventos guardada durante a recusa não é enviada se a pessoa aceitar depois.
+            location.reload();
           }
         }
       });

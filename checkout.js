@@ -51,16 +51,17 @@ function rastreio() {
   try { sessionStorage.setItem("ae_utm", JSON.stringify(guardado)); } catch (e) {}
   return guardado;
 }
-var UTM = rastreio();
+
 function comUtm(link) {
   var u = new URL(link);
+  var UTM = window.acervoPixelAceito && window.acervoPixelAceito() ? rastreio() : {};
   Object.keys(UTM).forEach(function (k) { if (!u.searchParams.has(k)) u.searchParams.set(k, UTM[k]); });
   return u.toString();
 }
-function evento(nome, chave) {
-  if (!window.fbq) return;
+function evento(nome, chave, dados) {
+  if (!window.fbq || !window.acervoPixelAceito()) return;
   var p = PRODUTO[chave];
-  fbq("track", nome, p ? { content_name: p[0], content_ids: [chave], content_type: "product", value: p[1], currency: "BRL" } : {});
+  fbq("track", nome, p ? { content_name: p[0], content_ids: [chave], content_type: "product", value: p[1], currency: "BRL" } : (dados || {}));
 }
 document.querySelectorAll("[data-checkout]").forEach(function (a) {
   var chave = a.getAttribute("data-checkout");
@@ -68,7 +69,7 @@ document.querySelectorAll("[data-checkout]").forEach(function (a) {
   if (url) {
     a.href = comUtm(url); a.rel = "noopener";
     if (a.getAttribute("data-comprar")) a.textContent = a.getAttribute("data-comprar");
-    a.addEventListener("click", function () { evento("InitiateCheckout", chave); });
+    a.addEventListener("click", function () { a.href = comUtm(url); evento("InitiateCheckout", chave); });
   }
   else if (a.hasAttribute("data-avise")) {
     a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(a.getAttribute("data-mensagem") || "Olá! Quero saber do lançamento do kit " + PRODUTO[chave][0]);
@@ -84,8 +85,27 @@ document.querySelectorAll("[data-checkout]").forEach(function (a) {
 });
 // Página de produto: ViewContent do material da página.
 var principal = document.querySelector("[data-produto]") || document.querySelector("[data-checkout]");
-if (principal) evento("ViewContent", principal.getAttribute("data-produto") || principal.getAttribute("data-checkout"));
+function medirProduto() {
+  if (principal) evento("ViewContent", principal.getAttribute("data-produto") || principal.getAttribute("data-checkout"));
+}
+medirProduto();
+document.addEventListener("acervo:pixel-aceito", medirProduto);
 // Download da amostra grátis conta como Lead.
 document.querySelectorAll('a[href$=".pdf"]').forEach(function (a) {
-  a.addEventListener("click", function () { if (window.fbq) fbq("track", "Lead", { content_name: "Amostra grátis" }); });
+  a.addEventListener("click", function () { evento("Lead", null, { content_name: "Amostra grátis" }); });
 });
+
+// A altura da barra de compra varia conforme a tela e o conteúdo.
+var contatoMovel = document.createElement("a");
+contatoMovel.className = "contato-movel";
+contatoMovel.href = "https://wa.me/" + WHATSAPP;
+contatoMovel.target = "_blank";
+contatoMovel.rel = "noopener";
+contatoMovel.textContent = "WhatsApp";
+document.body.appendChild(contatoMovel);
+var barraCompra = document.querySelector(".barra-compra, .barra-fixa");
+if (barraCompra && window.ResizeObserver) {
+  new ResizeObserver(function () {
+    contatoMovel.style.setProperty("--altura-compra", barraCompra.offsetHeight + "px");
+  }).observe(barraCompra);
+}

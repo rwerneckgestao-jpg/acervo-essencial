@@ -1,8 +1,71 @@
-// Pixel da Meta: o mesmo do Kit PoA (Método Cat Eye com Poá), 1134422302272045, padronizado a pedido do Ramon em 11/11/2026. Eventos de clique ficam em checkout.js.
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1134422302272045');
-fbq('track', 'PageView');
+// O Pixel da Meta só é carregado após a escolha de aceitar.
+(function () {
+  var chave = "ae_cookies_meta";
+  var escolha;
+  try { escolha = localStorage.getItem(chave); } catch (erro) {}
+
+  function carregarPixel() {
+    if (window.fbq) {
+      window.fbq("consent", "grant");
+      return;
+    }
+    var pixel = window.fbq = window._fbq = function () {
+      if (pixel.callMethod) pixel.callMethod.apply(pixel, arguments);
+      else pixel.queue.push(arguments);
+    };
+    pixel.push = pixel;
+    pixel.loaded = true;
+    pixel.version = "2.0";
+    pixel.queue = [];
+    var script = document.createElement("script");
+    script.async = true;
+    script.src = "https://connect.facebook.net/en_US/fbevents.js";
+    document.head.appendChild(script);
+    pixel("init", "1134422302272045");
+    pixel("track", "PageView");
+  }
+
+  if (escolha === "aceitar") carregarPixel();
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var aviso = document.createElement("section");
+    aviso.className = "preferencias-cookies";
+    aviso.setAttribute("aria-label", "Preferências de cookies");
+    aviso.hidden = escolha === "aceitar" || escolha === "recusar";
+    aviso.innerHTML = '<p>O Pixel da Meta mede visitas e anúncios se você aceitar. <a href="politica-de-privacidade.html">Política de privacidade</a></p><div><button type="button" class="btn btn-linha" data-escolha="recusar">Recusar</button><button type="button" class="btn btn-linha" data-escolha="aceitar">Aceitar</button></div>';
+    var preferencias = document.createElement("button");
+    preferencias.type = "button";
+    preferencias.className = "abrir-preferencias";
+    preferencias.textContent = "Preferências de cookies";
+    preferencias.addEventListener("click", function () {
+      aviso.hidden = false;
+      aviso.querySelector("button").focus();
+    });
+    (document.querySelector("footer") || document.body).appendChild(preferencias);
+    document.body.appendChild(aviso);
+
+    aviso.querySelectorAll("button").forEach(function (botao) {
+      botao.addEventListener("click", function () {
+        var anterior = escolha;
+        escolha = botao.dataset.escolha;
+        try { localStorage.setItem(chave, escolha); } catch (erro) {}
+        aviso.hidden = true;
+        preferencias.focus();
+        if (escolha === "aceitar" && anterior !== "aceitar") {
+          carregarPixel();
+          document.dispatchEvent(new Event("acervo:pixel-aceito"));
+        }
+        if (escolha === "recusar") {
+          try { sessionStorage.removeItem("ae_utm"); } catch (erro) {}
+          if (window.fbq) {
+            window.fbq("consent", "revoke");
+            document.cookie = "_fbp=; Max-Age=0; path=/";
+            document.cookie = "_fbc=; Max-Age=0; path=/";
+          }
+        }
+      });
+    });
+  });
+
+  window.acervoPixelAceito = function () { return escolha === "aceitar"; };
+}());

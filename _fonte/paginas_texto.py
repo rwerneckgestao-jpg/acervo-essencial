@@ -1,5 +1,5 @@
 # Textos das páginas institucionais (HTML). Sem travessões longos.
-EMAIL = "contato@acervoessencial.com.br"  # e-mail do domínio próprio (Zoho Mail grátis); criar antes de publicar
+EMAIL = "contato@werneckgroup.com.br"  # e-mail do domínio próprio (Zoho Mail grátis); criar antes de publicar
 M = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
 # Identificação do vendedor (Decreto 7.962/2013, art. 2º: nome, CPF ou CNPJ e endereço em local de fácil acesso).
 # Aparece só em Termos e condições (#vendedor), com link "Identificação do vendedor" no rodapé de todas as páginas.

@@ -6,7 +6,7 @@ from catalogo import PRODUTOS, CATEGORIAS, PERFIS, OBJETIVOS, PUBLICOS
 from paginas_texto import POLITICA, TERMOS, SOBRE, CREDITOS_FOTOS
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DOMINIO = "acervoessencial.com.br"  # domínio próprio (GitHub Pages); o arquivo CNAME é gerado a partir daqui
+DOMINIO = "werneckgroup.com.br"  # domínio próprio (GitHub Pages); o arquivo CNAME é gerado a partir daqui
 BASE = f"https://{DOMINIO}/"
 VERSAO = "v07"
 WHATS = "5562993375885"
